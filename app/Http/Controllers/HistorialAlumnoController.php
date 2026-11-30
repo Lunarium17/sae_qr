@@ -22,13 +22,11 @@ class HistorialAlumnoController extends Controller
         $rawMateria = $request->input('materia_id');
         $materiaFiltro = (is_numeric($rawMateria) && (int) $rawMateria > 0) ? (int) $rawMateria : null;
 
-        // Materias en las que el alumno está aceptado
         $misMaterias = Matricula::with('materia')
             ->where('user_id', $alumnoId)
             ->where('estado', 'aceptado')
             ->get();
 
-        // Consulta del historial de asistencias del mes seleccionado
         $query = RegistroAsistencia::with(['sesion.materia'])
             ->where('user_id', $alumnoId)
             ->whereHas('sesion', function ($q) use ($mesActual, $materiaFiltro) {
@@ -38,7 +36,6 @@ class HistorialAlumnoController extends Controller
                 }
             });
 
-        // Contadores globales del mes completo (antes de paginar)
         $todosMes = (clone $query)->get();
 
         $totalSesiones     = $todosMes->count();
@@ -55,8 +52,8 @@ class HistorialAlumnoController extends Controller
             ->withQueryString();
 
         $porcentajeFaltas = $totalSesiones > 0 ? round(($faltasTotales / $totalSesiones) * 100, 1) : 0;
-        $alertaCritica    = $faltasTotales >= 3; // Alerta crítica si alcanza o supera el límite de 3 faltas acumuladas (sin derecho a ordinario)
-        $alertaPreventiva = $faltasTotales === 2; // Advertencia preventiva al acumular 2 faltas equivalentes
+        $alertaCritica    = $faltasTotales >= 3;
+        $alertaPreventiva = $faltasTotales === 2;
 
         return view('alumno.calendario', compact(
             'registros',

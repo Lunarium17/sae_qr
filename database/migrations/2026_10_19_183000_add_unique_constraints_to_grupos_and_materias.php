@@ -7,9 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
         $idxGrupo = DB::select("SHOW INDEX FROM grupos WHERE Key_name = 'grupos_nombre_turno_unique'");
@@ -27,9 +25,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         $idxGrupo = DB::select("SHOW INDEX FROM grupos WHERE Key_name = 'grupos_nombre_turno_unique'");

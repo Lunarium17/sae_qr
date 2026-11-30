@@ -11,11 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class MatriculaController extends Controller
 {
-    // ==========================================
-    // FUNCIONES PARA EL ALUMNO (Matrículas Flexibles e Independientes por Asignatura)
-    // ==========================================
 
-    // Mostrar vista para seleccionar grupo y buscar asignaturas dinámicamente (sin cargar todas las materias de golpe)
     public function crearSolicitud()
     {
         $grupos = Grupo::orderBy('nombre_grupo')->get();
@@ -27,7 +23,6 @@ class MatriculaController extends Controller
         return view('alumno.solicitar_grupo', compact('grupos', 'misMatriculas'));
     }
 
-    // Endpoint AJAX para obtener dinámicamente las asignaturas de un grupo (con filtro opcional por texto)
     public function materiasPorGrupo(Request $request, Grupo $grupo)
     {
         $q = trim((string) $request->query('q', ''));
@@ -55,14 +50,13 @@ class MatriculaController extends Controller
                 'codigo_materia'   => $m->codigo_materia,
                 'nombre_materia'   => $m->nombre_materia,
                 'profesor_nombre'  => optional($m->profesor)->name ?? 'Docente por asignar',
-                'estado_matricula' => $matriculasAlumno->get($m->id), // null, 'pendiente', 'aceptado', 'rechazado'
+                'estado_matricula' => $matriculasAlumno->get($m->id),
             ];
         });
 
         return response()->json($resultado);
     }
 
-    // Guardar solicitud individual para la combinación exacta (MateriaID + GrupoID)
     public function guardarSolicitud(Request $request)
     {
         $request->validate([
@@ -70,13 +64,11 @@ class MatriculaController extends Controller
             'materia_id' => 'required|exists:materias,id',
         ]);
 
-        // Verificar que la asignatura pertenezca al grupo seleccionado
         $materia = Materia::findOrFail($request->materia_id);
         if (!is_null($materia->grupo_id) && (int) $materia->grupo_id !== (int) $request->grupo_id) {
             return back()->with('error', 'La asignatura seleccionada no corresponde al grupo elegido.');
         }
 
-        // Verificar que el alumno no haya solicitado ya la misma combinación (GrupoID + MateriaID)
         $existe = Matricula::where('user_id', Auth::id())
             ->where('grupo_id', $request->grupo_id)
             ->where('materia_id', $request->materia_id)
@@ -96,11 +88,6 @@ class MatriculaController extends Controller
         return back()->with('success', 'Solicitud de inscripción por asignatura enviada. El docente titular de esa materia revisará tu solicitud.');
     }
 
-    // ==========================================
-    // FUNCIONES PARA EL PROFESOR (Revisión y Búsqueda Dinámica por Asignatura y Grupo)
-    // ==========================================
-
-    // Endpoint AJAX: Buscar alumnos por nombre, matrícula o correo (máximo 15 resultados)
     public function buscarAlumnos(Request $request)
     {
         $termino   = trim((string) $request->query('q', ''));
@@ -143,7 +130,6 @@ class MatriculaController extends Controller
         return response()->json($resultado);
     }
 
-    // Listar solicitudes e inscripciones de las asignaturas del profesor con buscador, filtros y paginación
     public function indexSolicitudes(Request $request)
     {
         $profesorId    = Auth::id();
@@ -197,7 +183,6 @@ class MatriculaController extends Controller
         ));
     }
 
-    // Inscribir manualmente a un alumno en una combinación exacta (GrupoID + MateriaID) que imparte el profesor
     public function inscribirManual(Request $request)
     {
         $request->validate([
@@ -239,7 +224,6 @@ class MatriculaController extends Controller
         return back()->with('success', 'El alumno ' . $alumno->name . ' ha sido ' . $accion . ' en ' . $materia->nombre_materia . '.');
     }
 
-    // Aprobar o rechazar solicitud únicamente de asignaturas que imparte este profesor
     public function actualizarEstado(Request $request, Matricula $matricula)
     {
         $request->validate([
@@ -264,7 +248,6 @@ class MatriculaController extends Controller
         return back()->with('success', $mensaje);
     }
 
-    // Dar de baja (eliminar inscripción) a un alumno de una asignatura que imparte este profesor
     public function destroy(Matricula $matricula)
     {
         $matricula->loadMissing(['alumno', 'materia']);

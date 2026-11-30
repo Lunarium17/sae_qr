@@ -21,7 +21,7 @@
 
     <div class="container my-5">
         <div class="row g-4">
-            <!-- Formulario para solicitar inscripción independiente por asignatura y grupo (Carga AJAX) -->
+
             <div class="col-md-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
                     <h5 class="fw-bold text-dark mb-1">Solicitar Inscripción en Asignatura</h5>
@@ -71,7 +71,6 @@
                 </div>
             </div>
 
-            <!-- Historial de Solicitudes y Materias Inscritas individualmente -->
             <div class="col-md-7">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <h5 class="fw-bold text-dark mb-1">Mis Matrículas y Solicitudes por Asignatura</h5>

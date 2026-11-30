@@ -10,7 +10,6 @@
 <body class="bg-light">
     @include('partials.ui_helpers')
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('grupos.index') }}"><i class="bi bi-card-list me-2"></i>SAE QR | Gestión de Grupos</a>
@@ -32,21 +31,19 @@
                     <div class="card-body p-5">
                         <form action="{{ route('grupos.store') }}" method="POST">
                             @csrf
-                            
+
                             <div class="row g-4 mb-4">
-                                <!-- Nombre del Grupo -->
+
                                 <div class="col-md-4">
                                     <label for="nombre_grupo" class="form-label fw-bold text-dark">Clave / Nombre del Grupo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="nombre_grupo" name="nombre_grupo" value="{{ old('nombre_grupo') }}" required>
                                 </div>
 
-                                <!-- Carrera o Programa Educativo -->
                                 <div class="col-md-8">
                                     <label for="carrera" class="form-label fw-bold text-dark">Carrera / Programa Educativo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="carrera" name="carrera" value="{{ old('carrera') }}" maxlength="120" required>
                                 </div>
-                                
-                                <!-- Semestre -->
+
                                 <div class="col-md-4">
                                     <label for="grado" class="form-label fw-bold text-dark">Semestre <span class="text-danger">*</span></label>
                                     <select class="form-select rounded-3 py-2" id="grado" name="grado" required>
@@ -57,8 +54,7 @@
                                         @endfor
                                     </select>
                                 </div>
-                                
-                                <!-- Turno -->
+
                                 <div class="col-md-4">
                                     <label for="turno" class="form-label fw-bold text-dark">Turno / Modalidad <span class="text-danger">*</span></label>
                                     <select class="form-select rounded-3 py-2" id="turno" name="turno" required>
@@ -69,8 +65,7 @@
                                         <option value="Mixto / Sabatino" {{ old('turno') === 'Mixto / Sabatino' ? 'selected' : '' }}>Mixto / Sabatino</option>
                                     </select>
                                 </div>
-                                
-                                <!-- Periodo Lectivo -->
+
                                 <div class="col-md-4">
                                     <label for="periodo_lectivo" class="form-label fw-bold text-dark">Periodo Semestral <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="periodo_lectivo" name="periodo_lectivo" value="{{ old('periodo_lectivo') }}" required>
@@ -78,7 +73,7 @@
                             </div>
 
                             <hr class="my-4">
-                            
+
                             <div class="d-flex justify-content-end gap-2">
                                 <a href="{{ route('grupos.index') }}" class="btn btn-light rounded-3 px-4 py-2">Cancelar</a>
                                 <button type="submit" class="btn btn-primary rounded-3 px-4 py-2">

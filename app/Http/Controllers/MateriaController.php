@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class MateriaController extends Controller
 {
-    // Mostrar la lista de asignaturas que imparte el profesor autenticado
+
     public function index()
     {
         $profesorId = Auth::id();
@@ -26,13 +26,11 @@ class MateriaController extends Controller
         return view('materias.index', compact('materias'));
     }
 
-    // Mostrar el formulario para crear una nueva materia
     public function create()
     {
         return view('materias.create');
     }
 
-    // Guardar la nueva asignatura en la BD vinculada al grupo y al profesor que la imparte
     public function store(Request $request)
     {
         $request->validate([
@@ -73,9 +71,6 @@ class MateriaController extends Controller
                          ->with('success', 'Asignatura registrada y asignada a tu carga docente dentro del grupo exitosamente.');
     }
 
-    /**
-     * Vista detallada de una materia con sus alumnos inscritos (en ese grupo y materia) y estadísticas de asistencia.
-     */
     public function show(string $id)
     {
         $profesorId = Auth::id();
@@ -95,7 +90,6 @@ class MateriaController extends Controller
                 ->with('error', 'Solo el docente titular de esta asignatura puede gestionar su lista de alumnos.');
         }
 
-        // Estadísticas de asistencia por alumno en esta combinación exacta (materia_id + grupo_id)
         $registrosMateria = RegistroAsistencia::whereHas('sesion', function ($q) use ($materia) {
             $q->where('materia_id', $materia->id);
             if ($materia->grupo_id) {
@@ -109,9 +103,6 @@ class MateriaController extends Controller
         return view('materias.show', compact('materia', 'registrosMateria'));
     }
 
-    /**
-     * Mostrar el formulario para editar una asignatura propia.
-     */
     public function edit(Request $request, string $id)
     {
         $materia = Materia::with('grupo')->findOrFail($id);
@@ -128,9 +119,6 @@ class MateriaController extends Controller
         return view('materias.edit', compact('materia', 'origen'));
     }
 
-    /**
-     * Actualizar una asignatura propia.
-     */
     public function update(Request $request, string $id)
     {
         $materia = Materia::findOrFail($id);
@@ -189,7 +177,6 @@ class MateriaController extends Controller
         return redirect()->route('grupos.index')->with('success', 'Materia actualizada correctamente.');
     }
 
-    // Eliminar una asignatura propia de la BD
     public function destroy(Materia $materia)
     {
         if (!is_null($materia->profesor_id) && (int) $materia->profesor_id !== (int) Auth::id()) {

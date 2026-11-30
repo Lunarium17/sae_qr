@@ -31,9 +31,6 @@ class AdminController extends Controller
         }
     }
 
-    /**
-     * Panel principal del Administrador Escolar (sin tabla de Alerta Escolar).
-     */
     public function dashboard()
     {
         $this->asegurarColumnaProfesorEnGrupos();
@@ -92,9 +89,6 @@ class AdminController extends Controller
         ));
     }
 
-    /**
-     * Vista de gestión de Códigos de Acceso Docente (de un solo uso, paginada de 10 en 10).
-     */
     public function codigosDocentes()
     {
         $codigos = CodigoDocente::with(['usadoPor', 'creadoPor'])
@@ -106,9 +100,6 @@ class AdminController extends Controller
         return view('admin.codigos', compact('codigos'));
     }
 
-    /**
-     * Generar un nuevo Código de Acceso Docente único.
-     */
     public function generarCodigoDocente(Request $request)
     {
         $request->validate([
@@ -144,9 +135,6 @@ class AdminController extends Controller
         return back()->with('success', "¡Código docente generado exitosamente! Código: {$codigoFinal}");
     }
 
-    /**
-     * Eliminar o revocar un Código de Acceso Docente.
-     */
     public function eliminarCodigoDocente($id)
     {
         $codigo = CodigoDocente::findOrFail($id);
@@ -161,9 +149,6 @@ class AdminController extends Controller
         return back()->with('success', "El código {$textoCodigo} fue eliminado correctamente.");
     }
 
-    /**
-     * Directorio y gestión de usuarios (Profesores, Alumnos y Administradores).
-     */
     public function usuarios(Request $request)
     {
         $rolFiltro = $request->input('rol', 'todos');
@@ -189,9 +174,6 @@ class AdminController extends Controller
         return view('admin.usuarios', compact('usuarios', 'rolFiltro', 'buscar'));
     }
 
-    /**
-     * Crear un usuario directamente desde el panel de Administrador.
-     */
     public function storeUsuario(Request $request)
     {
         $esAlumno = $request->input('rol') === 'alumno';
@@ -230,9 +212,6 @@ class AdminController extends Controller
         return back()->with('success', "Usuario {$request->name} ({$request->rol}) creado correctamente.");
     }
 
-    /**
-     * Actualizar datos o restablecer contraseña de un usuario.
-     */
     public function updateUsuario(Request $request, $id)
     {
         $usuario  = User::findOrFail($id);
@@ -263,7 +242,6 @@ class AdminController extends Controller
             'password.min'              => 'La nueva contraseña debe tener al menos 6 caracteres.',
         ]);
 
-        // Evitar que el admin autenticado se quite a sí mismo el rol de admin por accidente
         if ($usuario->id === Auth::id() && $request->rol !== 'admin') {
             return back()->withErrors(['rol' => 'No puedes cambiar el rol de tu propia cuenta de Administrador activa.']);
         }
@@ -286,9 +264,6 @@ class AdminController extends Controller
         return back()->with('success', $mensaje);
     }
 
-    /**
-     * Eliminar cuenta de usuario.
-     */
     public function destroyUsuario($id)
     {
         $usuario = User::findOrFail($id);
@@ -303,9 +278,6 @@ class AdminController extends Controller
         return back()->with('success', "La cuenta de {$nombre} ha sido eliminada del sistema.");
     }
 
-    /**
-     * Crear un Grupo Oficial Universitario desde el Panel de Administrador.
-     */
     public function storeGrupo(Request $request)
     {
         $this->asegurarColumnaProfesorEnGrupos();
@@ -350,9 +322,6 @@ class AdminController extends Controller
         return back()->with('success', "Grupo oficial {$request->nombre_grupo} creado y asignado al profesor exitosamente.");
     }
 
-    /**
-     * Actualizar un Grupo Oficial Universitario desde el Panel de Administrador.
-     */
     public function updateGrupo(Request $request, $id)
     {
         $this->asegurarColumnaProfesorEnGrupos();
@@ -401,9 +370,6 @@ class AdminController extends Controller
         return back()->with('success', "Grupo oficial {$grupo->nombre_grupo} actualizado correctamente.");
     }
 
-    /**
-     * Eliminar un Grupo Oficial desde el Panel de Administrador.
-     */
     public function destroyGrupo($id)
     {
         $grupo = Grupo::findOrFail($id);
@@ -413,4 +379,3 @@ class AdminController extends Controller
         return back()->with('success', "El grupo oficial {$nombre} fue eliminado del catálogo institucional.");
     }
 }
-

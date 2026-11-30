@@ -11,19 +11,17 @@ use App\Models\CodigoDocente;
 
 class AuthController extends Controller
 {
-    // Mostrar vista del login
+
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // Mostrar vista de registro de nueva cuenta
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    // Procesar el registro de un nuevo usuario (Alumno o Profesor)
     public function register(Request $request)
     {
         $esAlumno = $request->input('rol') === 'alumno';
@@ -66,7 +64,6 @@ class AuthController extends Controller
             DB::transaction(function () use ($request, $esProfesor, $codigoIngresado) {
                 $codigoDocenteModel = null;
 
-                // Validar y bloquear (FOR UPDATE) el Código de Invitación Docente para evitar condiciones de carrera (Race Condition)
                 if ($esProfesor) {
                     $codigoDocenteModel = CodigoDocente::where('codigo', $codigoIngresado)
                         ->lockForUpdate()
@@ -111,7 +108,6 @@ class AuthController extends Controller
             ->with('success', '¡Cuenta creada exitosamente! Ingresa tu correo y contraseña para iniciar sesión.');
     }
 
-    // Procesar el login (inicio de sesión)
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -121,10 +117,9 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            
+
             $user = Auth::user();
 
-            // Redirección basada en el rol (RF-01)
             if ($user->rol === 'admin') {
                 return redirect()->intended('/admin/dashboard');
             } elseif ($user->rol === 'profesor') {
@@ -139,7 +134,6 @@ class AuthController extends Controller
         ]);
     }
 
-    // Cerrar sesión
     public function logout(Request $request)
     {
         Auth::logout();

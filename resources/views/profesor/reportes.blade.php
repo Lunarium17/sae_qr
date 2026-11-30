@@ -37,7 +37,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- Filtros y botones de descarga directa -->
+
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                 <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-line me-2 text-primary"></i>Filtros y Descarga de Reportes</h5>
@@ -116,7 +116,6 @@
             $cntFalta      = $totales['falta'] ?? 0;
         @endphp
 
-        <!-- Tabla de resultados homologada con el reporte de Excel y el PDF descargable -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                 <div>

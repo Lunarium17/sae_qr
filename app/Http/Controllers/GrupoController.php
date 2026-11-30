@@ -26,9 +26,6 @@ class GrupoController extends Controller
         }
     }
 
-    /**
-     * Mostrar la lista de grupos académicos universitarios con estadísticas modulares del docente.
-     */
     public function index()
     {
         $this->asegurarColumnaProfesorEnGrupos();
@@ -59,7 +56,6 @@ class GrupoController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Calcular porcentaje de asistencia para las asignaturas que imparte el docente en cada grupo
         foreach ($grupos as $grupo) {
             $misMateriaIds = $grupo->materias
                 ->filter(fn ($m) => is_null($m->profesor_id) || (int) $m->profesor_id === (int) $profesorId)
@@ -89,17 +85,11 @@ class GrupoController extends Controller
         return view('grupos.index', compact('grupos'));
     }
 
-    /**
-     * Mostrar el formulario para crear un nuevo grupo universitario.
-     */
     public function create()
     {
         return view('grupos.create');
     }
 
-    /**
-     * Guardar el nuevo grupo académico en la BD.
-     */
     public function store(Request $request)
     {
         if ($request->filled('nombre') && !$request->filled('nombre_grupo')) {
@@ -142,9 +132,6 @@ class GrupoController extends Controller
         return redirect()->route('grupos.index')->with('success', 'Grupo académico creado exitosamente.');
     }
 
-    /**
-     * Mostrar el panel del grupo con sus asignaturas (modulares por docente), matrículas y estadísticas.
-     */
     public function show(string $id)
     {
         $profesorId = Auth::id();
@@ -165,7 +152,6 @@ class GrupoController extends Controller
             }
         ])->findOrFail($id);
 
-        // Asignaturas que este docente imparte dentro de este grupo
         $misMateriasGrupo = $grupo->materias->filter(
             fn ($m) => is_null($m->profesor_id) || (int) $m->profesor_id === (int) $profesorId
         );
@@ -201,7 +187,6 @@ class GrupoController extends Controller
             ? round(($efectivasGrupo / $statsGrupo['total_registros']) * 100)
             : 0;
 
-        // Estadísticas por cada materia del grupo y conteo de faltas por alumno-materia (aplicando regla universitaria: 3 retardos = 1 falta)
         $faltasPorAlumnoMateria = [];
         $faltasDirectasPorAlumnoMateria = [];
         $retardosPorAlumnoMateria = [];
@@ -240,9 +225,6 @@ class GrupoController extends Controller
         ));
     }
 
-    /**
-     * Mostrar el formulario para editar un grupo existente.
-     */
     public function edit(Request $request, string $id)
     {
         $grupo = Grupo::findOrFail($id);
@@ -253,9 +235,6 @@ class GrupoController extends Controller
         return view('grupos.edit', compact('grupo', 'origen'));
     }
 
-    /**
-     * Actualizar los datos del grupo en la BD.
-     */
     public function update(Request $request, string $id)
     {
         $grupo = Grupo::findOrFail($id);
@@ -303,9 +282,6 @@ class GrupoController extends Controller
         return redirect()->route('grupos.index')->with('success', 'Grupo actualizado correctamente.');
     }
 
-    /**
-     * Eliminar un grupo de la BD (solo si no tiene asignaturas de otros profesores).
-     */
     public function destroy(Grupo $grupo)
     {
         $tieneMateriasDeOtrosDocentes = $grupo->materias()

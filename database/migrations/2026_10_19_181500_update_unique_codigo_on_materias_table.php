@@ -7,9 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
         $oldIdx = DB::select("SHOW INDEX FROM materias WHERE Key_name = 'materias_codigo_materia_unique'");
@@ -27,9 +25,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         $newIdx = DB::select("SHOW INDEX FROM materias WHERE Key_name = 'materias_grupo_codigo_unique'");

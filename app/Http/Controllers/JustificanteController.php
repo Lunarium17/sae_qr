@@ -11,20 +11,18 @@ use App\Models\RegistroAsistencia;
 
 class JustificanteController extends Controller
 {
-    // 1. Vista del Alumno: Ver sus faltas/retardos y subir justificante (RF-15)
+
     public function indexAlumno(Request $request)
     {
         $alumnoId = Auth::id();
         $registroSeleccionado = $request->query('registro_id');
 
-        // Obtenemos las faltas o retardos del alumno (sin pedir 'sesion.grupo')
         $incidencias = RegistroAsistencia::with(['sesion.materia', 'justificante'])
             ->where('user_id', $alumnoId)
             ->whereIn('estado_incidencia', ['falta', 'retardo'])
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Historial de justificantes enviados por el alumno (paginado de 10 en 10)
         $misJustificantes = Justificante::with(['registroAsistencia.sesion.materia'])
             ->whereHas('registroAsistencia', function ($q) use ($alumnoId) {
                 $q->where('user_id', $alumnoId);
@@ -36,7 +34,6 @@ class JustificanteController extends Controller
         return view('alumno.justificantes', compact('incidencias', 'misJustificantes', 'registroSeleccionado'));
     }
 
-    // 2. Guardar el justificante subido por el Alumno (con validación anti-IDOR de pertenencia)
     public function store(Request $request)
     {
         $alumnoId = Auth::id();
@@ -50,7 +47,7 @@ class JustificanteController extends Controller
                 }),
             ],
             'motivo'      => 'required|string|max:500',
-            'documento'   => 'nullable|file|mimes:pdf,jpg,jpeg,png|mimetypes:application/pdf,image/jpeg,image/png|max:5120', // Opcional, máx 5MB
+            'documento'   => 'nullable|file|mimes:pdf,jpg,jpeg,png|mimetypes:application/pdf,image/jpeg,image/png|max:5120',
         ], [
             'registro_id.required' => 'Debes seleccionar la sesión o incidencia que deseas justificar.',
             'registro_id.exists'   => 'La incidencia seleccionada no es válida o no pertenece a tu historial.',
@@ -66,7 +63,6 @@ class JustificanteController extends Controller
         $justificanteExistente = Justificante::where('registro_id', $request->registro_id)->first();
         $rutaArchivo = $justificanteExistente ? $justificanteExistente->documento_url : null;
 
-        // Guardamos el archivo en storage/app/public/justificantes si se adjuntó uno nuevo y limpiamos el anterior
         if ($request->hasFile('documento')) {
             if ($rutaArchivo && Storage::disk('public')->exists($rutaArchivo)) {
                 Storage::disk('public')->delete($rutaArchivo);
@@ -87,7 +83,6 @@ class JustificanteController extends Controller
         return redirect()->back()->with('success', 'Justificante enviado correctamente para revisión del profesor.');
     }
 
-    // 3. Vista del Profesor: Revisar justificantes de sus materias (RF-16)
     public function indexProfesor()
     {
         $profesorId = Auth::id();
@@ -107,7 +102,6 @@ class JustificanteController extends Controller
         return view('profesor.justificantes', compact('justificantes'));
     }
 
-    // 4. Profesor aprueba o rechaza el justificante (verificando que la sesión pertenezca al profesor)
     public function actualizarEstado(Request $request, $id)
     {
         $request->validate([
@@ -130,7 +124,6 @@ class JustificanteController extends Controller
             : null;
         $justificante->save();
 
-        // Si el profesor lo acepta, cambiamos automáticamente la falta/retardo a 'permiso'
         if ($request->estado_aprobacion === 'aceptado') {
             $registro = $justificante->registroAsistencia;
             $registro->estado_incidencia = 'permiso';

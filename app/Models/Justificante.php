@@ -16,10 +16,9 @@ class Justificante extends Model
         'motivo',
         'comentario_profesor',
         'documento_url',
-        'estado_aprobacion', // 'pendiente', 'aceptado', 'rechazado'
+        'estado_aprobacion',
     ];
 
-    // Relación con el registro de asistencia específico
     public function registroAsistencia()
     {
         return $this->belongsTo(RegistroAsistencia::class, 'registro_id');

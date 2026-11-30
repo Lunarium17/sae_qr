@@ -10,7 +10,6 @@
 <body class="bg-light">
     @include('partials.ui_helpers')
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ $materia->grupo_id ? route('grupos.show', $materia->grupo_id) : route('grupos.index') }}">
@@ -34,7 +33,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- 1. Encabezado de la Materia y Acciones Rápidas -->
+
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
@@ -75,7 +74,7 @@
         </div>
 
         <div class="row g-4">
-            <!-- 2. Formulario Lateral: Inscribir Alumno Manualmente por Búsqueda Dinámica -->
+
             <div class="col-lg-4">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex align-items-center mb-3">
@@ -101,10 +100,8 @@
                                 Ingresa al menos 2 caracteres para buscar en el padrón estudiantil.
                             </div>
 
-                            <!-- Resultados de búsqueda AJAX -->
                             <div id="resultadosAlumnosMateria" class="list-group mt-2 shadow-sm d-none"></div>
 
-                            <!-- Tarjeta del alumno seleccionado -->
                             <div id="alumnoSeleccionadoMateria" class="alert alert-primary d-none align-items-center justify-content-between py-2 px-3 mt-2 mb-0 rounded-3">
                                 <div class="small">
                                     <div class="fw-bold" id="nombreAlumnoSelMateria"></div>
@@ -123,7 +120,6 @@
                 </div>
             </div>
 
-            <!-- 3. Tabla de Alumnos Inscritos y Resumen de Asistencia en esta Materia -->
             <div class="col-lg-8">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -362,4 +358,3 @@
     </script>
 </body>
 </html>
-

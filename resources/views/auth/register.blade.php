@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Cuenta - SAE QR</title>
-    <!-- Bootstrap 5 CSS CDN -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
@@ -17,17 +17,14 @@
                 <div class="card shadow-sm border-0 rounded-4">
                     <div class="card-body p-4 p-md-5">
 
-                        <!-- Cabecera con Logo Oficial SAE_QR -->
                         <div class="text-center mb-4">
                             <img src="{{ asset('img/logo_sae_qr.jpg') }}" alt="SAE_QR - Sistema de Asistencia Escolar" class="sae-auth-logo mb-2">
                             <p class="text-muted mb-0 fw-semibold">Registro de Nueva Cuenta</p>
                         </div>
 
-                        <!-- Formulario de Registro -->
                         <form action="{{ route('register.store') }}" method="POST" id="formRegistro">
                             @csrf
 
-                            <!-- Tipo de Cuenta (Rol) -->
                             <div class="mb-3">
                                 <label for="rol" class="form-label fw-semibold">Tipo de Cuenta <span class="text-danger">*</span></label>
                                 <select class="form-select rounded-3" id="rol" name="rol" required>
@@ -40,13 +37,11 @@
                                 </select>
                             </div>
 
-                            <!-- Nombre Completo -->
                             <div class="mb-3">
                                 <label for="name" class="form-label fw-semibold">Nombre Completo <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control rounded-3" id="name" name="name" value="{{ old('name') }}" required maxlength="100">
                             </div>
 
-                            <!-- Correo Electrónico -->
                             <div class="mb-3">
                                 <label for="email" class="form-label fw-semibold d-flex align-items-center">
                                     <span>Correo Electrónico <span class="text-danger">*</span></span>
@@ -55,7 +50,6 @@
                                 <input type="email" class="form-control rounded-3" id="email" name="email" value="{{ old('email') }}" required maxlength="150">
                             </div>
 
-                            <!-- Matrícula / Clave Institucional -->
                             <div class="mb-3" id="bloqueMatricula">
                                 <label for="matricula_codigo" class="form-label fw-semibold d-flex align-items-center">
                                     <span id="labelMatricula">Matrícula Escolar <span class="text-danger" id="asteriscoMatricula">*</span></span>
@@ -64,7 +58,6 @@
                                 <input type="text" class="form-control rounded-3" id="matricula_codigo" name="matricula_codigo" value="{{ old('matricula_codigo') }}" maxlength="30">
                             </div>
 
-                            <!-- Código de Acceso Docente (de un solo uso, generado por el Administrador) -->
                             <div class="mb-3 d-none" id="bloqueCodigoDocente">
                                 <label for="codigo_docente" class="form-label fw-semibold text-primary d-flex align-items-center">
                                     <span>Código de Acceso Docente <span class="text-danger">*</span></span>
@@ -73,7 +66,6 @@
                                 <input type="text" class="form-control rounded-3 border-primary text-uppercase" id="codigo_docente" name="codigo_docente" maxlength="30">
                             </div>
 
-                            <!-- Contraseña y Confirmación -->
                             <div class="row g-3 mb-3">
                                 <div class="col-sm-6">
                                     <label for="password" class="form-label fw-semibold">Contraseña <span class="text-danger">*</span></label>
@@ -105,7 +97,6 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {

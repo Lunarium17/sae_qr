@@ -28,20 +28,13 @@ class CodigoDocente extends Model
         ];
     }
 
-    /**
-     * Profesor que canjeó este código al registrarse.
-     */
     public function usadoPor()
     {
         return $this->belongsTo(User::class, 'usado_por_id');
     }
 
-    /**
-     * Administrador que generó este código.
-     */
     public function creadoPor()
     {
         return $this->belongsTo(User::class, 'creado_por_id');
     }
 }
-

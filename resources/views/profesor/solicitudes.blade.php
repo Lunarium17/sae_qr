@@ -34,7 +34,6 @@
             @endif
         </div>
 
-        <!-- Barra de Búsqueda y Filtros -->
         <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
             <div class="card-body p-4">
                 <form action="{{ route('profesor.solicitudes') }}" method="GET" class="row g-3 align-items-end">
@@ -137,7 +136,7 @@
                                         @endif
                                     </td>
                                     <td class="text-center pe-4">
-                                        <!-- Botón Aceptar -->
+
                                         <form action="{{ route('profesor.solicitudes.actualizar', $sol->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('PATCH')
@@ -147,7 +146,6 @@
                                             </button>
                                         </form>
 
-                                        <!-- Botón Rechazar -->
                                         <form action="{{ route('profesor.solicitudes.actualizar', $sol->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('PATCH')
@@ -157,7 +155,6 @@
                                             </button>
                                         </form>
 
-                                        <!-- Botón Dar de Baja -->
                                         <form action="{{ route('profesor.matriculas.destroy', $sol->id) }}" method="POST" class="d-inline js-form-baja-solicitud">
                                             @csrf
                                             @method('DELETE')
@@ -180,7 +177,6 @@
         </div>
     </div>
 
-    <!-- Modal: Inscribir Alumno Manualmente por Búsqueda Dinámica -->
     @if ($misMaterias->isNotEmpty())
         <div class="modal fade" id="modalInscribirDesdeSolicitudes" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">

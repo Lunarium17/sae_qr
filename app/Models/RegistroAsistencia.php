@@ -15,7 +15,7 @@ class RegistroAsistencia extends Model
         'sesion_clase_id',
         'user_id',
         'timestamp_escaneo',
-        'estado_incidencia', // 'asistencia', 'retardo', 'falta', 'permiso', 'sin_registro'
+        'estado_incidencia',
         'observaciones',
     ];
 

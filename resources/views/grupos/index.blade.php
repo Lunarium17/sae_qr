@@ -10,7 +10,6 @@
 <body class="bg-light">
     @include('partials.ui_helpers')
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('profesor.dashboard') }}"><i class="bi bi-card-list me-2"></i>SAE QR | Gestión de Grupos y Materias</a>
@@ -27,7 +26,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- Encabezado de la sección -->
+
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div class="d-flex align-items-center">
                 <h2 class="fw-bold text-dark mb-0">Mis Grupos Académicos</h2>
@@ -38,7 +37,6 @@
             </a>
         </div>
 
-        <!-- Tabla Responsiva de Grupos con Semáforo de Asistencia -->
         <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
             <div class="card-body p-0">
                 <div class="table-responsive">

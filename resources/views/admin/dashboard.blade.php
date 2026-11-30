@@ -29,7 +29,6 @@
 
     <div class="container my-5">
 
-        <!-- 1. Bienvenida y Acciones Rápidas -->
         <div class="card sae-greeting-banner border-0 shadow-sm rounded-4 p-4 mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div class="d-flex align-items-center gap-3">
@@ -63,7 +62,6 @@
             </div>
         </div>
 
-        <!-- 2. Tarjetas de Indicadores Globales (KPIs) -->
         <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -126,9 +124,8 @@
             </div>
         </div>
 
-        <!-- 3. Sección Inferior: Vista Rápida de Códigos Docentes y Supervisión de Grupos -->
         <div class="row g-4">
-            <!-- Columna Izquierda: Vista de Códigos Docentes Recientes -->
+
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
@@ -191,7 +188,6 @@
                 </div>
             </div>
 
-            <!-- Columna Derecha: Creación y Gestión de Grupos Oficiales Universitarios -->
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-header bg-white border-0 pt-4 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -291,7 +287,6 @@
             </div>
         </div>
 
-        <!-- Modal Único Reutilizable: Editar Grupo Oficial -->
         <div class="modal fade text-start" id="modalEditarGrupoAdmin" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow">
@@ -360,7 +355,6 @@
             </div>
         </div>
 
-        <!-- Modal Crear Nuevo Grupo Oficial desde Administrador -->
         <div class="modal fade" id="modalCrearGrupoAdmin" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow">
@@ -482,4 +476,3 @@
     </script>
 </body>
 </html>
-

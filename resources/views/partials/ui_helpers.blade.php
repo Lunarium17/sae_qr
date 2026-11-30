@@ -20,14 +20,13 @@
     $periodoEscolarActualSae = 'Periodo escolar ' . $ahoraSae->format('Y') . '-' . $semestreNumSae;
 @endphp
 <style>
-    /* Color Institucional Azul Pantone 294 C (#002F6C) */
+
     :root {
         --pantone-294c: #002F6C;
         --pantone-294c-hover: #002250;
         --pantone-294c-rgb: 0, 47, 108;
     }
 
-    /* Barra superior en todos los dashboards y vistas internas */
     nav.navbar {
         background-color: var(--pantone-294c) !important;
     }
@@ -35,7 +34,6 @@
         color: var(--pantone-294c) !important;
     }
 
-    /* Logo oficial SAE_QR en navbar y formularios de acceso */
     .sae-navbar-logo {
         height: 36px;
         width: auto;
@@ -54,7 +52,6 @@
         object-fit: contain;
     }
 
-    /* Tarjeta de bienvenida institucional Azul Pantone 294 C */
     .card.sae-greeting-banner {
         background: linear-gradient(135deg, #002F6C 0%, #09356e 100%) !important;
         color: #ffffff !important;
@@ -78,7 +75,6 @@
         color: var(--pantone-294c);
     }
 
-    /* Tema Azul Pantone 294 C para Inicio de Sesión y Creación de Cuenta */
     .theme-pantone-294 {
         background: linear-gradient(135deg, #002F6C 0%, #001d45 100%) !important;
     }
@@ -112,7 +108,6 @@
         box-shadow: 0 0 0 0.25rem rgba(0, 47, 108, 0.22);
     }
 
-    /* Distinción visual de cada tarjeta / sección sin bordes y con fondo más oscuro para contraste */
     body:not(.theme-pantone-294) {
         background-color: #dce3ed !important;
     }
@@ -123,7 +118,6 @@
         background-color: #ffffff;
     }
 
-    /* Botones principales e iconos de sección homologados con Azul Pantone 294 C */
     body:not(.theme-pantone-294) .btn-primary {
         background-color: var(--pantone-294c) !important;
         border-color: var(--pantone-294c) !important;
@@ -140,7 +134,6 @@
         color: var(--pantone-294c) !important;
     }
 
-    /* Marco animado anti-captura de pantalla para el QR del alumno */
     .qr-live-frame {
         position: relative;
         border: 3px solid var(--pantone-294c) !important;
@@ -176,7 +169,6 @@
         to { opacity: 0.35; transform: scale(0.8); }
     }
 
-    /* Círculo de ayuda interactivo (i / !) estilo contorno limpio como en la imagen */
     .info-circle-help {
         display: inline-flex;
         align-items: center;
@@ -202,7 +194,6 @@
         transform: scale(1.1);
     }
 
-    /* Notificaciones flotantes tipo Toast moderno */
     .sae-toast-container {
         position: fixed;
         top: 20px;
@@ -305,7 +296,6 @@
         to { width: 0%; }
     }
 
-    /* Selector desplegable enriquecido tipo tarjeta (Custom Dropdown) */
     .sae-custom-select-wrapper {
         position: relative;
         width: 100%;
@@ -435,7 +425,6 @@
     }
 </style>
 
-<!-- Contenedor global de notificaciones sobrepuestas (4 segundos) -->
 <div class="sae-toast-container" id="saeToastContainer">
     @if (session('success'))
         <div class="sae-toast sae-toast-success" data-sae-toast>
@@ -511,7 +500,6 @@
         setTimeout(function () { cerrarSaeToast(toast); }, 4000);
     };
 
-    // Inicializador de selectores desplegables enriquecidos (sae-enhance-select)
     window.inicializarSelectEnriquecido = function (selectEl) {
         if (!selectEl) return;
 
@@ -654,14 +642,12 @@
     };
 
     document.addEventListener('DOMContentLoaded', function () {
-        // Auto-cierre de notificaciones en 4 segundos
         document.querySelectorAll('[data-sae-toast]').forEach(function (toastEl) {
             setTimeout(function () {
                 cerrarSaeToast(toastEl);
             }, 4000);
         });
 
-        // Inicializar Tooltips de Bootstrap para los círculos (!) al pasar el cursor o dar clic
         if (window.bootstrap && bootstrap.Tooltip) {
             document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
                 new bootstrap.Tooltip(el, {
@@ -670,12 +656,10 @@
             });
         }
 
-        // Inicializar todos los selects con clase .js-sae-select
         document.querySelectorAll('select.js-sae-select').forEach(function (sel) {
             window.inicializarSelectEnriquecido(sel);
         });
 
-        // Insertar el logo oficial de SAE_QR en la barra de navegación superior
         const logoUrl = "{{ asset('img/logo_sae_qr.jpg') }}";
         document.querySelectorAll('nav.navbar .navbar-brand').forEach(function (brand) {
             if (!brand.querySelector('.sae-navbar-logo')) {
@@ -693,7 +677,6 @@
             }
         });
 
-        // Actualizar saludo dinámico según la hora local del usuario (Buenos días / Buenas tardes / Buenas noches)
         const horaLocal = new Date().getHours();
         const saludoTexto = horaLocal < 12 ? 'Buenos días' : (horaLocal < 19 ? 'Buenas tardes' : 'Buenas noches');
         document.querySelectorAll('.js-saludo-horario').forEach(function (el) {

@@ -15,22 +15,19 @@ class Matricula extends Model
         'user_id',
         'grupo_id',
         'materia_id',
-        'estado', // 'pendiente', 'aceptado', 'rechazado'
+        'estado',
     ];
 
-    // Relación con el Alumno
     public function alumno()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relación con el Grupo
     public function grupo()
     {
         return $this->belongsTo(Grupo::class, 'grupo_id');
     }
 
-    // Relación con la Materia
     public function materia()
     {
         return $this->belongsTo(Materia::class, 'materia_id');

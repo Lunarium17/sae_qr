@@ -65,7 +65,6 @@
 
         $colorSemaforoGlobal = $porcentajeAsistencia >= 85 ? 'success' : ($porcentajeAsistencia >= 70 ? 'warning' : 'danger');
 
-        // Datos para la gráfica comparativa de asistencia por Grupo (en las asignaturas que imparte este docente)
         $nombresGruposChart = [];
         $porcentajesGruposChart = [];
         foreach ($grupos as $g) {
@@ -80,7 +79,6 @@
             $porcentajesGruposChart[] = $totG > 0 ? round(($efecG / $totG) * 100) : 0;
         }
 
-        // Detección de Alumnos en Riesgo de perder Derecho a Examen Ordinario (aplicando regla universitaria: 3 retardos = 1 falta)
         $matriculasAceptadas = $misMateriaIds->isNotEmpty()
             ? \App\Models\Matricula::with(['alumno', 'grupo', 'materia'])
                 ->whereIn('materia_id', $misMateriaIds)
@@ -135,7 +133,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- 1. Panel Principal de Bienvenida y Acciones Rápidas (Parte Superior) -->
+
         <div class="card sae-greeting-banner border-0 shadow-sm rounded-4 p-4 mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div class="d-flex align-items-center gap-3">
@@ -169,7 +167,6 @@
             </div>
         </div>
 
-        <!-- 2. Tarjetas de KPIs Detallados en Tiempo Real -->
         <div class="row g-3 mb-4">
             <div class="col-md-3 col-sm-6">
                 <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
@@ -242,9 +239,8 @@
             </div>
         </div>
 
-        <!-- 3. Visualización Analítica: Gráficas Interactivas (Chart.js) -->
         <div class="row g-4 mb-4">
-            <!-- Gráfica de Dona: Desglose Global de Incidencias -->
+
             <div class="col-lg-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -278,7 +274,6 @@
                 </div>
             </div>
 
-            <!-- Gráfica de Barras: Comparativa de Asistencia por Grupo -->
             <div class="col-lg-7">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -298,7 +293,6 @@
             </div>
         </div>
 
-        <!-- 4. Seguimiento de Derecho a Examen Ordinario y Riesgo por Faltas -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div class="d-flex align-items-center">
@@ -375,7 +369,6 @@
             </div>
         </div>
 
-        <!-- 5. Módulos del Sprint 6: Reportes y Justificantes -->
         <div class="row my-4 g-4">
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">

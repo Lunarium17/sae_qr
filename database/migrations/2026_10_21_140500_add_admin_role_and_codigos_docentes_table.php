@@ -8,15 +8,12 @@ use Illuminate\Support\Facades\Hash;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
-        // 1. Ampliar el ENUM de la columna 'rol' en la tabla 'users' para incluir 'admin'
+
         DB::statement("ALTER TABLE users MODIFY COLUMN rol ENUM('admin', 'profesor', 'alumno') NOT NULL");
 
-        // 2. Crear tabla 'codigos_docentes' para códigos de invitación de un solo uso
         if (!Schema::hasTable('codigos_docentes')) {
             Schema::create('codigos_docentes', function (Blueprint $table) {
                 $table->id();
@@ -30,7 +27,6 @@ return new class extends Migration
             });
         }
 
-        // 3. Crear cuenta inicial de Administrador Escolar si no existe
         $existeAdmin = DB::table('users')->whereIn('email', ['admin@saeqr.com', 'admin@sae_qr.com'])->exists();
         if (!$existeAdmin) {
             DB::table('users')->insert([
@@ -47,9 +43,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('codigos_docentes');
@@ -57,4 +50,3 @@ return new class extends Migration
         DB::statement("ALTER TABLE users MODIFY COLUMN rol ENUM('profesor', 'alumno') NOT NULL");
     }
 };
-

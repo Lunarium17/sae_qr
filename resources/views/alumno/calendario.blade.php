@@ -20,7 +20,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- Alerta de límite crítico de faltas y Derecho a Examen Ordinario -->
+
         @if($alertaCritica)
             <div class="alert alert-danger d-flex align-items-center rounded-4 shadow-sm mb-4" role="alert">
                 <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
@@ -43,7 +43,6 @@
             </div>
         @endif
 
-        <!-- Filtros por Mes y Materia -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <form method="GET" action="{{ route('alumno.calendario') }}" class="row g-3 align-items-end">
                 <div class="col-md-4">
@@ -72,7 +71,6 @@
             </form>
         </div>
 
-        <!-- Resumen con códigos de color -->
         <div class="row g-3 mb-4 text-center">
             <div class="col-6 col-md-3">
                 <div class="card border-0 shadow-sm rounded-4 p-3 bg-success bg-opacity-10 border-start border-success border-4">
@@ -100,7 +98,6 @@
             </div>
         </div>
 
-        <!-- Tarjetas de sesiones del mes (Calendario Visual) -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <h5 class="fw-bold text-dark mb-4"><i class="bi bi-calendar3 me-2 text-primary"></i>Registro Diario del Mes</h5>
 

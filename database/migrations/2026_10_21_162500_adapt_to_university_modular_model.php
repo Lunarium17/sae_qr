@@ -7,16 +7,10 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     * Adapta el esquema al ámbito universitario:
-     * 1. Cada Materia dentro de un Grupo se vincula al Profesor que la imparte (profesor_id).
-     * 2. SesionClase vincula explícitamente profesor_id + grupo_id + materia_id al mismo tiempo.
-     * 3. Matricula garantiza unicidad por combinación (user_id, grupo_id, materia_id).
-     */
+
     public function up(): void
     {
-        // 1. Agregar profesor_id a la tabla 'materias'
+
         if (!Schema::hasColumn('materias', 'profesor_id')) {
             Schema::table('materias', function (Blueprint $table) {
                 $table->foreignId('profesor_id')
@@ -26,14 +20,12 @@ return new class extends Migration
                     ->nullOnDelete();
             });
 
-            // Si ya existen materias sin profesor_id, asignarlas al primer profesor registrado
             $primerProfesorId = DB::table('users')->where('rol', 'profesor')->value('id');
             if ($primerProfesorId) {
                 DB::table('materias')->whereNull('profesor_id')->update(['profesor_id' => $primerProfesorId]);
             }
         }
 
-        // 2. Agregar grupo_id a la tabla 'sesion_clases' para vincular (profesor_id, grupo_id, materia_id)
         if (!Schema::hasColumn('sesion_clases', 'grupo_id')) {
             Schema::table('sesion_clases', function (Blueprint $table) {
                 $table->foreignId('grupo_id')
@@ -43,7 +35,6 @@ return new class extends Migration
                     ->cascadeOnDelete();
             });
 
-            // Rellenar grupo_id en sesiones existentes a partir de su materia
             $sesiones = DB::table('sesion_clases')->whereNull('grupo_id')->get();
             foreach ($sesiones as $sesion) {
                 $grupoId = DB::table('materias')->where('id', $sesion->materia_id)->value('grupo_id');
@@ -53,8 +44,6 @@ return new class extends Migration
             }
         }
 
-        // 3. Asegurar índice único en matriculas por (user_id, grupo_id, materia_id)
-        // Primero limpiamos posibles duplicados históricos si existieran
         $duplicados = DB::table('matriculas')
             ->select('user_id', 'grupo_id', 'materia_id', DB::raw('MIN(id) as keep_id'), DB::raw('COUNT(*) as total'))
             ->groupBy('user_id', 'grupo_id', 'materia_id')
@@ -78,9 +67,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         $indices = DB::select("SHOW INDEX FROM matriculas WHERE Key_name = 'matriculas_alumno_grupo_materia_unique'");
@@ -105,4 +91,3 @@ return new class extends Migration
         }
     }
 };
-

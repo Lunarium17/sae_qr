@@ -16,7 +16,6 @@
         $textoRegreso = $esDesdeDetalle ? 'Volver al Grupo ' . $grupo->nombre_grupo : 'Volver a Mis Grupos';
     @endphp
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ $urlRegreso }}">
@@ -42,21 +41,19 @@
                             @csrf
                             @method('PUT')
                             <input type="hidden" name="origen" value="{{ old('origen', $origen ?? 'index') }}">
-                            
+
                             <div class="row g-4 mb-4">
-                                <!-- Nombre del Grupo -->
+
                                 <div class="col-md-4">
                                     <label for="nombre_grupo" class="form-label fw-bold text-dark">Clave / Nombre del Grupo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="nombre_grupo" name="nombre_grupo" value="{{ old('nombre_grupo', $grupo->nombre_grupo) }}" required>
                                 </div>
 
-                                <!-- Carrera -->
                                 <div class="col-md-8">
                                     <label for="carrera" class="form-label fw-bold text-dark">Carrera / Programa Educativo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="carrera" name="carrera" value="{{ old('carrera', $grupo->carrera) }}" maxlength="120" required>
                                 </div>
-                                
-                                <!-- Semestre -->
+
                                 <div class="col-md-4">
                                     <label for="grado" class="form-label fw-bold text-dark">Semestre <span class="text-danger">*</span></label>
                                     @php
@@ -75,8 +72,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                
-                                <!-- Turno -->
+
                                 <div class="col-md-4">
                                     <label for="turno" class="form-label fw-bold text-dark">Turno / Modalidad <span class="text-danger">*</span></label>
                                     @php $turnoActual = old('turno', $grupo->turno); @endphp
@@ -87,8 +83,7 @@
                                         <option value="Mixto / Sabatino" {{ $turnoActual === 'Mixto / Sabatino' ? 'selected' : '' }}>Mixto / Sabatino</option>
                                     </select>
                                 </div>
-                                
-                                <!-- Periodo Lectivo -->
+
                                 <div class="col-md-4">
                                     <label for="periodo_lectivo" class="form-label fw-bold text-dark">Periodo Semestral <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-3 py-2" id="periodo_lectivo" name="periodo_lectivo" value="{{ old('periodo_lectivo', $grupo->periodo_lectivo) }}" required>
@@ -96,7 +91,7 @@
                             </div>
 
                             <hr class="my-4">
-                            
+
                             <div class="d-flex justify-content-end gap-2">
                                 <a href="{{ $urlRegreso }}" class="btn btn-light rounded-3 px-4 py-2">Cancelar</a>
                                 <button type="submit" class="btn btn-warning fw-semibold rounded-3 px-4 py-2">

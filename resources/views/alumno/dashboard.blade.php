@@ -20,7 +20,6 @@
         $faltasCount      = \App\Models\RegistroAsistencia::where('user_id', $userId)->where('estado_incidencia', 'falta')->count();
         $permisosCount    = \App\Models\RegistroAsistencia::where('user_id', $userId)->where('estado_incidencia', 'permiso')->count();
 
-        // Materias en las que el alumno está aceptado
         $matriculasAceptadas = \App\Models\Matricula::with(['grupo', 'materia'])
             ->where('user_id', $userId)
             ->where('estado', 'aceptado')
@@ -28,8 +27,6 @@
 
         $materiaIdsAceptadas = $matriculasAceptadas->pluck('materia_id')->filter()->toArray();
 
-        // Detectar si existe alguna sesión activa en curso para sus materias donde aún no haya escaneado su QR
-        // Si alguna sesión ya superó su hora_fin programada, se cierra automáticamente para mantener sincronizado el aviso
         $sesionesActivasPendientes = collect();
         if (!empty($materiaIdsAceptadas)) {
             $sesionesCandidatas = \App\Models\SesionClase::with('materia.grupo')
@@ -52,7 +49,6 @@
             })->values();
         }
 
-        // Faltas y retardos que aún NO tienen un justificante enviado o cuyo justificante fue rechazado
         $incidenciasPorJustificar = \App\Models\RegistroAsistencia::with(['sesion.materia', 'justificante'])
             ->where('user_id', $userId)
             ->whereIn('estado_incidencia', ['falta', 'retardo'])
@@ -62,7 +58,6 @@
                 return !$reg->justificante || $reg->justificante->estado_aprobacion === 'rechazado';
             });
 
-        // Estadísticas por cada materia inscrita y alertas de límite de 3 faltas
         $registrosAlumno = \App\Models\RegistroAsistencia::with('sesion')
             ->where('user_id', $userId)
             ->get();
@@ -78,7 +73,6 @@
             $faltM   = $regsMat->where('estado_incidencia', 'falta')->count();
             $efecM   = $asistM + $retM + $permM;
 
-            // Regla Universitaria: Cada 3 retardos acumulados en una misma asignatura equivalen a 1 falta
             $faltasPorRetM  = intdiv($retM, 3);
             $faltasTotalesM = $faltM + $faltasPorRetM;
 
@@ -121,7 +115,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- 1. Tarjeta Superior de Bienvenida y Datos del Estudiante -->
+
         <div class="card sae-greeting-banner border-0 shadow-sm rounded-4 p-4 mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div class="d-flex align-items-center gap-3">
@@ -153,7 +147,6 @@
             </div>
         </div>
 
-        <!-- 2. Sección de Avisos e Incidencias del Alumno -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold text-dark mb-0">
@@ -167,7 +160,6 @@
                 </span>
             </div>
 
-            <!-- Aviso A: Sesiones de clase activas en este momento -->
             @foreach ($sesionesActivasPendientes as $sesionAct)
                 <div class="alert alert-success border-start border-success border-4 d-flex flex-wrap justify-content-between align-items-center rounded-3 mb-2 py-2">
                     <div>
@@ -180,7 +172,6 @@
                 </div>
             @endforeach
 
-            <!-- Aviso B: Alertas de Derecho a Examen Ordinario y límite de 3 faltas (3 retardos = 1 falta) -->
             @foreach ($alertasMateriasFaltas as $alertaFalta)
                 <div class="alert {{ $alertaFalta['critico'] ? 'alert-danger border-danger' : 'alert-warning border-warning' }} border-start border-4 d-flex flex-wrap justify-content-between align-items-center rounded-3 mb-2 py-2">
                     <div>
@@ -197,7 +188,6 @@
                 </div>
             @endforeach
 
-            <!-- Aviso C: Faltas o retardos específicos pendientes de justificar -->
             @if ($incidenciasPorJustificar->isNotEmpty())
                 <div class="mt-2">
                     <h6 class="fw-bold text-secondary small text-uppercase mb-2">
@@ -232,14 +222,12 @@
             @endif
         </div>
 
-        <!-- 3. Código QR Temporal + Resumen General de Asistencia -->
         <div class="row g-4 mb-4">
-            <!-- Columna del Código QR Dinámico -->
+
             <div class="col-md-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center h-100">
                     <h5 class="text-dark mb-3 fw-bold">Mi Código QR Temporal</h5>
 
-                    <!-- Confirmación en Tiempo Real cuando el QR del Alumno es escaneado -->
                     <div id="qr-confirmacion-escaneo" data-estado-url="{{ route('qr.estado') }}" class="alert alert-success border-success border-2 rounded-4 py-2 px-3 mb-3 d-none shadow-sm text-start">
                         <div class="d-flex align-items-center">
                             <i class="bi bi-patch-check-fill fs-3 text-success me-2"></i>
@@ -249,7 +237,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="mb-2">
                         <span class="qr-live-badge shadow-sm">
                             <span class="qr-live-dot"></span>
@@ -284,8 +272,7 @@
                     <p class="text-muted small mt-2 mb-0">Presenta esta pantalla frente a la cámara de tu profesor durante la clase activa.</p>
                 </div>
             </div>
-            
-            <!-- Columna de Resumen de Asistencia -->
+
             <div class="col-md-7">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <h5 class="text-dark fw-bold mb-4">Resumen Global de Asistencia</h5>
@@ -329,7 +316,6 @@
             </div>
         </div>
 
-        <!-- 4. Tabla de Mis Materias Inscritas, Regla Universitaria (3 Retardos = 1 Falta) y Derecho a Examen -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
@@ -436,7 +422,6 @@
         </div>
     </div>
 
-    <!-- Librería para dibujar el QR en pantalla -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
         let segundosRestantes = 60;
@@ -459,7 +444,7 @@
                 .then(data => {
                     if (data.status === 'success') {
                         if (alertaSesion) alertaSesion.classList.add('d-none');
-                        contenedor.innerHTML = ''; // Limpiar QR anterior
+                        contenedor.innerHTML = '';
                         new QRCode(contenedor, {
                             text: data.qr_token,
                             width: 210,
@@ -479,7 +464,6 @@
                 });
         }
 
-        // Contador regresivo de 60 segundos + Reloj digital en vivo (anti-captura)
         function actualizarRelojEnVivoQR() {
             const relojEl = document.getElementById('qr-live-clock');
             if (!relojEl) return;
@@ -500,7 +484,6 @@
             actualizarRelojEnVivoQR();
         }, 1000);
 
-        // Confirmación en Tiempo Real cuando el QR del alumno es escaneado por el docente
         function verificarConfirmacionEscaneo() {
             const box = document.getElementById('qr-confirmacion-escaneo');
             const detalle = document.getElementById('qr-confirmacion-detalle');
@@ -525,7 +508,6 @@
                 .catch(function () {});
         }
 
-        // Generar QR, iniciar polling de confirmación en tiempo real e inicializar barras de progreso
         document.addEventListener('DOMContentLoaded', function () {
             generarNuevoQR();
             verificarConfirmacionEscaneo();

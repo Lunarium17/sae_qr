@@ -15,16 +15,11 @@ use Carbon\Carbon;
 
 class QrController extends Controller
 {
-    /**
-     * 1. El Alumno genera su Token QR firmado de forma compacta (Expira en 60 segundos).
-     * Se utiliza una firma HMAC-SHA256 compacta (~32 caracteres) en lugar de un payload
-     * largo de ~240 caracteres para que el código QR tenga cuadros grandes y de alto contraste,
-     * permitiendo que cualquier cámara web o de celular lo enfoque y lea al instante.
-     */
+
     public function generarTokenQR()
     {
         $alumno = Auth::user();
-        $exp = Carbon::now()->timestamp + 60; // Vigencia estricta de 60 segundos
+        $exp = Carbon::now()->timestamp + 60;
 
         $datosBase = $alumno->id . '.' . $exp;
         $firma = substr(hash_hmac('sha256', $datosBase, (string) config('app.key')), 0, 16);
@@ -38,9 +33,6 @@ class QrController extends Controller
         ]);
     }
 
-    /**
-     * 2. El Profesor escanea y valida el QR verificando vigencia, sesión activa y matrícula en (GrupoID + MateriaID).
-     */
     public function validarEscaneo(Request $request)
     {
         $request->validate([
@@ -53,7 +45,6 @@ class QrController extends Controller
             $userId = null;
             $exp = null;
 
-            // Formato compacto HMAC: "{user_id}.{exp}.{firma16}"
             if (preg_match('/^(\d+)\.(\d+)\.([a-f0-9]{16})$/', $rawToken, $matches)) {
                 $uid = (int) $matches[1];
                 $timestampExp = (int) $matches[2];
@@ -71,7 +62,7 @@ class QrController extends Controller
                 $userId = $uid;
                 $exp = $timestampExp;
             } else {
-                // Compatibilidad con formato anterior Crypt::encryptString
+
                 $datos = json_decode(Crypt::decryptString($rawToken), true);
                 $userId = $datos['user_id'] ?? null;
                 $exp = $datos['exp'] ?? null;
@@ -84,7 +75,6 @@ class QrController extends Controller
                 ], 400);
             }
 
-            // Regla 1: Verificar vigencia del QR (con 5 segundos de margen por desfase de reloj)
             if (Carbon::now()->timestamp > ($exp + 5)) {
                 return response()->json([
                     'status'  => 'error',
@@ -97,7 +87,6 @@ class QrController extends Controller
                 return response()->json(['status' => 'error', 'message' => 'Alumno no válido.'], 404);
             }
 
-            // Regla 2: Verificar que la sesión de clase esté activa, no haya vencido y pertenezca al docente autenticado
             $sesion = SesionClase::with(['grupo', 'materia.grupo'])->find($request->sesion_clase_id);
             if (!$sesion || $sesion->estado !== 'activa') {
                 return response()->json(['status' => 'error', 'message' => 'La sesión de clase ya fue cerrada.', 'sesion_cerrada' => true], 400);
@@ -107,7 +96,6 @@ class QrController extends Controller
                 return response()->json(['status' => 'error', 'message' => 'Esta sesión pertenece a otro docente.'], 403);
             }
 
-            // Candado estricto: si la hora actual ya alcanzó o superó hora_fin, cerrar sesión automáticamente y rechazar escaneo
             if ($sesion->hora_fin) {
                 $limiteFin = SesionClaseController::obtenerTimestampFin($sesion);
                 if (Carbon::now()->greaterThanOrEqualTo($limiteFin)) {
@@ -120,7 +108,6 @@ class QrController extends Controller
                 }
             }
 
-            // Regla 3: Verificar que el alumno esté inscrito y ACEPTADO en la combinación exacta (MateriaID + GrupoID)
             $grupoId = $sesion->grupo_id ?? optional($sesion->materia)->grupo_id;
 
             $queryMatricula = Matricula::where('user_id', $alumno->id)
@@ -141,7 +128,6 @@ class QrController extends Controller
                 ], 403);
             }
 
-            // Regla 4: Evitar registros duplicados en la misma sesión
             $duplicado = RegistroAsistencia::where('sesion_clase_id', $sesion->id)
                 ->where('user_id', $alumno->id)
                 ->exists();
@@ -153,14 +139,12 @@ class QrController extends Controller
                 ], 409);
             }
 
-            // Regla 5: Calcular si es 'asistencia' o 'retardo' según los minutos de tolerancia
             $horaLimiteAsistencia = Carbon::parse($sesion->fecha . ' ' . $sesion->hora_inicio)
                 ->addMinutes($sesion->tolerancia_minutos);
 
             $ahora = Carbon::now();
             $estadoIncidencia = $ahora->greaterThan($horaLimiteAsistencia) ? 'retardo' : 'asistencia';
 
-            // Guardar en la tabla registro_asistencias
             $nuevoRegistro = RegistroAsistencia::create([
                 'sesion_clase_id'   => $sesion->id,
                 'user_id'           => $alumno->id,
@@ -190,10 +174,6 @@ class QrController extends Controller
         }
     }
 
-    /**
-     * 3. Confirmación en Tiempo Real en la Pantalla del Alumno cuando su QR es escaneado.
-     * Devuelve el último registro de asistencia del alumno en una sesión activa del día de hoy.
-     */
     public function verificarEscaneoReciente()
     {
         $alumnoId = Auth::id();

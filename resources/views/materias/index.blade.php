@@ -10,7 +10,6 @@
 <body class="bg-light">
     @include('partials.ui_helpers')
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('profesor.dashboard') }}"><i class="bi bi-journal-bookmark-fill me-2"></i>SAE QR | Gestión de Materias</a>
@@ -30,7 +29,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- Encabezado -->
+
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div class="d-flex align-items-center">
                 <h2 class="fw-bold text-dark mb-0">Catálogo de Materias</h2>
@@ -41,7 +40,6 @@
             </a>
         </div>
 
-        <!-- Tabla de Materias -->
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">

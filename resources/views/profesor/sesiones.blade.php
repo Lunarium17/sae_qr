@@ -22,7 +22,7 @@
 
     <div class="container my-5">
         @if(!$sesionActiva)
-            <!-- Formulario para Abrir Nueva Sesión de Clase -->
+
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
                 <div class="d-flex align-items-center mb-3">
                     <h4 class="fw-bold text-dark mb-0"><i class="bi bi-plus-circle-fill text-primary me-2"></i>Abrir Nueva Sesión de Clase</h4>
@@ -88,7 +88,7 @@
                 $finCarbonSesion = \App\Http\Controllers\SesionClaseController::obtenerTimestampFin($sesionActiva);
                 $segundosRestantesSesion = max(0, (int) \Carbon\Carbon::now()->diffInSeconds($finCarbonSesion, false));
             @endphp
-            <!-- Panel de Sesión Activa y Cámara Escáner QR -->
+
             <div class="row g-4 mb-5">
                 <div class="col-md-5">
                     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center h-100">
@@ -107,25 +107,21 @@
                             Inicio: {{ $sesionActiva->hora_inicio }} | Cierre progr.: {{ $sesionActiva->hora_fin ?? '--:--' }} | Tolerancia: {{ $sesionActiva->tolerancia_minutos }} min
                         </p>
 
-                        <!-- Reloj Regresivo de Cierre Automático -->
                         <div class="mb-2">
                             <span id="badge-tiempo-restante" class="badge bg-dark px-3 py-2 rounded-pill fs-6 font-monospace">
                                 <i class="bi bi-hourglass-split me-1"></i>Tiempo restante: <span id="texto-tiempo-restante">--:--</span>
                             </span>
                         </div>
 
-                        <!-- Aviso de Últimos 15 Segundos antes del Cierre Automático Estricto -->
                         <div id="alerta-cierre-15s" class="alert alert-danger border-danger border-2 rounded-3 py-2 px-3 mb-2 d-none fw-semibold small shadow-sm" role="alert">
                             <i class="bi bi-alarm-fill me-1"></i>
                             ¡Atención! La sesión terminará y la cámara se cerrará automáticamente en <span id="contador-15s" class="fs-6 fw-bold">15</span> segundos.
                         </div>
 
-                        <!-- Visor de Cámara -->
                         <div id="reader" class="border rounded-4 overflow-hidden mx-auto my-2 bg-dark" style="width: 100%; max-width: 360px; min-height: 240px;"></div>
 
                         <div id="alerta-escaneo" class="alert d-none rounded-3 small py-2 mt-2 mb-2" role="alert"></div>
 
-                        <!-- Tarjeta de Verificación Visual Anti-Suplantación del Último Alumno Escaneado -->
                         <div id="tarjeta-verificacion-alumno" class="d-none border rounded-4 p-3 my-2 bg-light text-start shadow-sm">
                             <div class="d-flex align-items-center justify-content-between gap-2">
                                 <div class="d-flex align-items-center gap-3">
@@ -156,7 +152,6 @@
                             </form>
                         </div>
 
-                        <!-- Opción de respaldo para validar código QR manualmente (ideal para pruebas en la misma PC) -->
                         <div class="mt-4 pt-3 border-top text-start">
                             <label for="inputCodigoRespaldo" class="form-label small fw-semibold text-muted mb-1">
                                 <i class="bi bi-keyboard me-1"></i>¿Probando en una sola PC o sin cámara? Pega aquí el código de respaldo del alumno:
@@ -171,7 +166,6 @@
                     </div>
                 </div>
 
-                <!-- Lista de Asistencia en Tiempo Real -->
                 <div class="col-md-7">
                     <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -247,15 +241,13 @@
                 </div>
             </div>
 
-            <!-- Guardamos los datos de Blade en atributos HTML para que JS no marque error en VS Code -->
-            <div id="datos-sesion" 
-                 data-url="{{ route('qr.validar') }}" 
+            <div id="datos-sesion"
+                 data-url="{{ route('qr.validar') }}"
                  data-sesion-id="{{ $sesionActiva->id }}"
                  data-segundos-restantes="{{ $segundosRestantesSesion }}"
                  class="d-none">
             </div>
 
-            <!-- Script del Escáner HTML5-QRCode conectado al Backend -->
             <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
             <script>
                 let html5QrCode = null;
@@ -571,7 +563,6 @@
                             mostrarAlertaEscaneo('success', 'Cámara encendida. Acerca el código QR del alumno al recuadro.');
                         })
                         .catch(function () {
-                            // Si falla facingMode: environment en webcam de PC, usar la primera cámara disponible
                             Html5Qrcode.getCameras().then(function (cameras) {
                                 if (cameras && cameras.length > 0) {
                                     html5QrCode.start(cameras[0].id, config, onScanSuccess)
@@ -666,7 +657,6 @@
             </script>
         @endif
 
-        <!-- Historial de Sesiones Anteriores Impartidas por el Docente -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div class="d-flex align-items-center">
@@ -742,7 +732,6 @@
                                         <i class="bi bi-list-check me-1"></i>Ver Pase de Lista ({{ $sesHist->asistencias->count() }})
                                     </button>
 
-                                    <!-- Modal con el Pase de Lista de la Sesión Anterior -->
                                     <div class="modal fade text-start" id="modalDetalleSesion-{{ $sesHist->id }}" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                                             <div class="modal-content rounded-4 border-0 shadow">

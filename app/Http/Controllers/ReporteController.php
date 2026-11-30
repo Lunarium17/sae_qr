@@ -10,12 +10,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReporteController extends Controller
 {
-    // Vista principal de reportes con filtros por Asignatura+Grupo del docente (paginada 20 en 20)
+
     public function index(Request $request)
     {
         [$queryRegistros, $materias, $materiaId, $mes] = $this->construirConsultaReporte($request);
 
-        // Totales globales reales de todo el filtro (no solo de la página actual)
         $totales = [
             'total'      => (clone $queryRegistros)->count(),
             'asistencia' => (clone $queryRegistros)->where('estado_incidencia', 'asistencia')->count(),
@@ -29,7 +28,6 @@ class ReporteController extends Controller
         return view('profesor.reportes', compact('registros', 'materias', 'materiaId', 'mes', 'totales'));
     }
 
-    // Descarga directa en formato CSV (Excel) con protección contra CSV Formula Injection
     public function exportarCsv(Request $request)
     {
         [$registros] = $this->obtenerDatosReporte($request);
@@ -38,10 +36,9 @@ class ReporteController extends Controller
 
         return new StreamedResponse(function () use ($registros) {
             $handle = fopen('php://output', 'w');
-            // BOM UTF-8 para que Excel reconozca acentos correctamente
+
             fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
-            // Encabezados del CSV (incluyendo Grupo, Asignatura y Matrícula)
             fputcsv($handle, [
                 'Fecha Sesion',
                 'Grupo',
@@ -81,7 +78,6 @@ class ReporteController extends Controller
         ]);
     }
 
-    // Descarga directa en formato PDF tabular (estilo hoja de cálculo / Excel)
     public function exportarPdf(Request $request)
     {
         [$registros, $materias, $materiaId, $mes] = $this->obtenerDatosReporte($request);
@@ -107,7 +103,6 @@ class ReporteController extends Controller
         ]);
     }
 
-    // Consulta base reutilizable para paginación en pantalla, CSV y PDF
     private function construirConsultaReporte(Request $request): array
     {
         $profesorId = Auth::id();
@@ -141,7 +136,6 @@ class ReporteController extends Controller
         return [$query, $materias, $materiaId, $mes];
     }
 
-    // Devuelve el 100% de los registros filtrados para las exportaciones CSV y PDF
     private function obtenerDatosReporte(Request $request): array
     {
         [$query, $materias, $materiaId, $mes] = $this->construirConsultaReporte($request);
@@ -149,7 +143,6 @@ class ReporteController extends Controller
         return [$query->get(), $materias, $materiaId, $mes];
     }
 
-    // Evita que Excel ejecute fórmulas si una celda inicia con =, +, -, @, tab o retorno de carro
     private function sanitizarCeldaCsv(?string $valor): string
     {
         $texto = (string) $valor;
@@ -159,15 +152,13 @@ class ReporteController extends Controller
         return $texto;
     }
 
-    // Generador nativo PDF 1.4 horizontal (Landscape) con diseño de tabla tipo Excel
     private function construirPdfTabular($registros, string $docente, string $materiaFiltro, string $mesFiltro): string
     {
-        $pageW      = 792.0; // Tamaño Carta Horizontal (11 in)
-        $pageH      = 612.0; // 8.5 in
+        $pageW      = 792.0;
+        $pageH      = 612.0;
         $marginL    = 26.0;
-        $tableWidth = $pageW - ($marginL * 2); // 740 pt
+        $tableWidth = $pageW - ($marginL * 2);
 
-        // Definición de columnas idénticas al reporte de Excel
         $cols = [
             ['title' => 'Fecha Sesión', 'w' => 58.0,  'chars' => 11],
             ['title' => 'Grupo',        'w' => 56.0,  'chars' => 11],
@@ -236,7 +227,7 @@ class ReporteController extends Controller
         $drawTableHeader = function () use (&$cmds, &$y, $marginL, $tableWidth, $cols, $encode) {
             $hdrH   = 20.0;
             $bottom = $y - $hdrH;
-            // Fondo azul marino estilo encabezado de tabla de Excel
+
             $cmds[] = sprintf('0.12 0.23 0.54 rg %.2f %.2f %.2f %.2f re f', $marginL, $bottom, $tableWidth, $hdrH);
             $cmds[] = sprintf('0.10 0.18 0.42 RG 0.6 w %.2f %.2f %.2f %.2f re S', $marginL, $bottom, $tableWidth, $hdrH);
 
@@ -268,7 +259,7 @@ class ReporteController extends Controller
             $y    = $pageH - 24.0;
 
             if ($isFirstPage) {
-                // Encabezado institucional en la primera página
+
                 $bannerH = 42.0;
                 $bannerB = $y - $bannerH;
                 $cmds[]  = sprintf('0.09 0.20 0.46 rg %.2f %.2f %.2f %.2f re f', $marginL, $bannerB, $tableWidth, $bannerH);
@@ -286,7 +277,6 @@ class ReporteController extends Controller
                 );
                 $y = $bannerB - 6.0;
 
-                // Barra de resumen estadístico (estilo cinta superior de Excel)
                 $kpiH = 18.0;
                 $kpiB = $y - $kpiH;
                 $cmds[] = sprintf('0.94 0.96 0.99 rg 0.78 0.83 0.90 RG 0.5 w %.2f %.2f %.2f %.2f re B', $marginL, $kpiB, $tableWidth, $kpiH);
@@ -299,7 +289,7 @@ class ReporteController extends Controller
                 );
                 $y = $kpiB - 8.0;
             } else {
-                // Encabezado compacto en páginas subsecuentes
+
                 $cmds[] = sprintf(
                     'BT /F2 8.5 Tf 0.20 0.28 0.40 rg %.2f %.2f Td (%s) Tj ET',
                     $marginL,
@@ -369,14 +359,12 @@ class ReporteController extends Controller
 
                 $bottom = $y - $rowH;
 
-                // Fondo cebreado de fila (blanco / gris muy tenue tipo Excel)
                 if ($rowIndex % 2 === 1) {
                     $cmds[] = sprintf('0.965 0.975 0.99 rg %.2f %.2f %.2f %.2f re f', $marginL, $bottom, $tableWidth, $rowH);
                 } else {
                     $cmds[] = sprintf('1 1 1 rg %.2f %.2f %.2f %.2f re f', $marginL, $bottom, $tableWidth, $rowH);
                 }
 
-                // Celda coloreada para la columna Estado (índice 8)
                 $estadoX = $marginL;
                 for ($i = 0; $i < 8; $i++) {
                     $estadoX += $cols[$i]['w'];
@@ -390,7 +378,6 @@ class ReporteController extends Controller
                 };
                 $cmds[] = sprintf('%.2f %.2f %.2f rg %.2f %.2f %.2f %.2f re f', $bgR, $bgG, $bgB, $estadoX, $bottom, $estadoW, $rowH);
 
-                // Bordes de la fila y líneas divisorias verticales de cada celda
                 $cmds[] = sprintf('0.78 0.82 0.87 RG 0.4 w %.2f %.2f %.2f %.2f re S', $marginL, $bottom, $tableWidth, $rowH);
                 $curX   = $marginL;
                 foreach ($cols as $cIdx => $col) {
@@ -427,7 +414,6 @@ class ReporteController extends Controller
             $pages[] = implode("\n", $cmds);
         }
 
-        // Empaquetado de objetos PDF 1.4
         $totalPages = count($pages);
         $objects    = [];
         $objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';

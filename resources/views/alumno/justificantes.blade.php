@@ -21,7 +21,7 @@
 
     <div class="container my-5">
         <div class="row g-4">
-            <!-- Formulario para subir justificante -->
+
             <div class="col-lg-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
                     <h5 class="fw-bold text-dark mb-2"><i class="bi bi-upload me-2 text-primary"></i>Subir Comprobante</h5>
@@ -69,7 +69,6 @@
                 </div>
             </div>
 
-            <!-- Historial de justificantes enviados -->
             <div class="col-lg-7">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <h5 class="fw-bold text-dark mb-3"><i class="bi bi-clock-history me-2 text-secondary"></i>Historial de Solicitudes</h5>
@@ -139,7 +138,7 @@
         const inputDocumento = document.getElementById('input-documento');
         const alertaArchivo = document.getElementById('alerta-archivo');
         const extensionesPermitidas = ['pdf', 'jpg', 'jpeg', 'png'];
-        const maxBytes = 5 * 1024 * 1024; // 5 MB
+        const maxBytes = 5 * 1024 * 1024;
 
         function validarArchivo() {
             alertaArchivo.classList.add('d-none');

@@ -16,7 +16,6 @@
         $colorGrupoSemaforo = $statsGrupo['porcentaje'] >= 85 ? 'success' : ($statsGrupo['porcentaje'] >= 70 ? 'warning' : 'danger');
     @endphp
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('grupos.index') }}">
@@ -34,7 +33,7 @@
     </nav>
 
     <div class="container my-5">
-        <!-- 1. Datos del Grupo y KPIs Superiores -->
+
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div>
@@ -83,7 +82,6 @@
             </div>
         </div>
 
-        <!-- 2. Gráficas Estadísticas del Grupo (Chart.js) -->
         <div class="row g-4 mb-4">
             <div class="col-lg-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
@@ -130,9 +128,8 @@
             </div>
         </div>
 
-        <!-- 3. Panel Unificado: Formulario Lateral (Izquierda) + Tabla de Materias del Grupo (Derecha) -->
         <div class="row g-4 mb-4">
-            <!-- Formulario lateral para agregar materias al grupo -->
+
             <div class="col-lg-4">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex align-items-center mb-3">
@@ -163,7 +160,6 @@
                 </div>
             </div>
 
-            <!-- Tabla de materias pertenecientes a este grupo con Semáforo de Asistencia -->
             <div class="col-lg-8">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -254,7 +250,6 @@
                                                     </form>
                                                 </div>
 
-                                                <!-- Modal para Editar Materia -->
                                                 <div class="modal fade text-start" id="modalEditarMateria-{{ $materia->id }}" tabindex="-1" aria-hidden="true">
                                                     <div class="modal-dialog modal-dialog-centered">
                                                         <div class="modal-content rounded-4 border-0 shadow">
@@ -308,7 +303,6 @@
             </div>
         </div>
 
-        <!-- 4. Alumnos Inscritos / Solicitudes en este Grupo con Regla Universitaria (3 Retardos = 1 Falta) y Derecho a Examen -->
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div class="d-flex align-items-center">
@@ -435,7 +429,6 @@
         </div>
     </div>
 
-    <!-- Modal para Inscribir Alumno Manualmente desde el Grupo (solo en las asignaturas del docente) -->
     @if ($misMateriasGrupo->isNotEmpty())
         <div class="modal fade" id="modalInscribirAlumnoGrupo" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -470,10 +463,8 @@
                                     Ingresa al menos 2 caracteres para buscar en el padrón estudiantil.
                                 </div>
 
-                                <!-- Lista de coincidencias AJAX -->
                                 <div id="resultadosAlumnosGrupo" class="list-group mt-2 shadow-sm d-none"></div>
 
-                                <!-- Tarjeta de alumno seleccionado -->
                                 <div id="alumnoSeleccionadoGrupo" class="alert alert-primary d-none align-items-center justify-content-between py-2 px-3 mt-2 mb-0 rounded-3">
                                     <div class="small">
                                         <div class="fw-bold" id="nombreAlumnoSelGrupo"></div>
@@ -570,7 +561,6 @@
                 });
             }
 
-            // Buscador dinámico AJAX para Inscribir Alumno Manualmente en Grupo
             const buscadorContainer = document.getElementById('buscadorAlumnosGrupoContainer');
             if (buscadorContainer) {
                 const searchUrl = buscadorContainer.getAttribute('data-search-url');

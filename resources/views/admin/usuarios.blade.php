@@ -47,7 +47,6 @@
             </div>
         </div>
 
-        <!-- Barra de búsqueda y filtro por rol -->
         <div class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-body p-4">
                 <form action="{{ route('admin.usuarios') }}" method="GET" class="row g-3 align-items-end">
@@ -76,7 +75,6 @@
             </div>
         </div>
 
-        <!-- Tabla de Usuarios -->
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0">Usuarios Registrados</h5>
@@ -172,7 +170,6 @@
 
     </div>
 
-    <!-- Modal: Crear Nuevo Usuario -->
     <div class="modal fade" id="modalCrearUsuario" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow rounded-4">
@@ -217,7 +214,6 @@
         </div>
     </div>
 
-    <!-- Modal: Editar Usuario / Restablecer Contraseña -->
     <div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow rounded-4">

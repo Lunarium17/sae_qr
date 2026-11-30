@@ -22,7 +22,6 @@ class PerfilAlumnoController extends Controller
         }
     }
 
-    // Mostrar formulario con los datos personales del alumno
     public function edit()
     {
         $this->asegurarColumnaFotoPerfil();
@@ -30,7 +29,6 @@ class PerfilAlumnoController extends Controller
         return view('alumno.perfil', compact('alumno'));
     }
 
-    // Actualizar los datos personales, foto y/o contraseña del alumno
     public function update(Request $request)
     {
         $this->asegurarColumnaFotoPerfil();
@@ -86,7 +84,6 @@ class PerfilAlumnoController extends Controller
         return redirect()->route('alumno.perfil')->with('success', 'Tus datos personales se han actualizado correctamente.');
     }
 
-    // Mostrar formulario con los datos personales del profesor
     public function editProfesor()
     {
         $this->asegurarColumnaFotoPerfil();
@@ -94,7 +91,6 @@ class PerfilAlumnoController extends Controller
         return view('profesor.perfil', compact('profesor'));
     }
 
-    // Actualizar los datos personales, foto y/o contraseña del profesor
     public function updateProfesor(Request $request)
     {
         $this->asegurarColumnaFotoPerfil();
@@ -150,7 +146,6 @@ class PerfilAlumnoController extends Controller
         return redirect()->route('profesor.perfil')->with('success', 'Tus datos de perfil docente se han actualizado correctamente.');
     }
 
-    // Mostrar formulario con los datos personales del administrador
     public function editAdmin()
     {
         $this->asegurarColumnaFotoPerfil();
@@ -158,7 +153,6 @@ class PerfilAlumnoController extends Controller
         return view('admin.perfil', compact('admin'));
     }
 
-    // Actualizar los datos personales, foto y/o contraseña del administrador
     public function updateAdmin(Request $request)
     {
         $this->asegurarColumnaFotoPerfil();
@@ -214,4 +208,3 @@ class PerfilAlumnoController extends Controller
         return redirect()->route('admin.perfil')->with('success', 'Tus datos de perfil de administrador se han actualizado correctamente.');
     }
 }
-

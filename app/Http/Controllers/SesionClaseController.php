@@ -12,12 +12,11 @@ use Carbon\Carbon;
 
 class SesionClaseController extends Controller
 {
-    // Mostrar panel de sesiones de clase y escáner en vivo (solo asignaturas que imparte este docente)
+
     public function index(Request $request)
     {
         $profesorId = Auth::id();
 
-        // Cerrar automáticamente las sesiones activas cuyo tiempo de cierre programado ya haya vencido
         $sesionesPorVencer = SesionClase::where('profesor_id', $profesorId)
             ->where('estado', 'activa')
             ->get();
@@ -40,14 +39,12 @@ class SesionClaseController extends Controller
             ->get();
 
         $materiaSeleccionada = $request->query('materia_id');
-        
-        // Buscar si el profesor tiene una sesión activa en este momento
+
         $sesionActiva = SesionClase::with(['grupo', 'materia.grupo', 'asistencias.alumno'])
             ->where('profesor_id', $profesorId)
             ->where('estado', 'activa')
             ->first();
 
-        // Historial de sesiones anteriores impartidas por este docente (paginado de 8 en 8)
         $historialSesiones = SesionClase::with(['grupo', 'materia.grupo', 'asistencias.alumno'])
             ->where('profesor_id', $profesorId)
             ->orderBy('created_at', 'desc')
@@ -57,7 +54,6 @@ class SesionClaseController extends Controller
         return view('profesor.sesiones', compact('materias', 'sesionActiva', 'historialSesiones', 'materiaSeleccionada'));
     }
 
-    // Abrir una nueva sesión de clase vinculando explícitamente (profesor_id + grupo_id + materia_id)
     public function iniciarSesion(Request $request)
     {
         $request->validate([
@@ -72,12 +68,10 @@ class SesionClaseController extends Controller
         $profesorId = Auth::id();
         $materia = Materia::findOrFail($request->materia_id);
 
-        // Verificar que la asignatura corresponda al docente autenticado
         if (!is_null($materia->profesor_id) && (int) $materia->profesor_id !== (int) $profesorId) {
             return back()->with('error', 'Solo puedes iniciar sesiones de clase para las asignaturas que te corresponden impartir.');
         }
 
-        // Cerrar cualquier sesión que haya quedado abierta por error de este docente
         $sesionesPrevias = SesionClase::where('profesor_id', $profesorId)
             ->where('estado', 'activa')
             ->get();
@@ -88,7 +82,6 @@ class SesionClaseController extends Controller
         $duracionMinutos = (int) $request->duracion_minutos;
         $ahora = Carbon::now();
 
-        // Crear la nueva sesión activa vinculando ProfesorID + GrupoID + MateriaID simultáneamente
         SesionClase::create([
             'profesor_id'        => $profesorId,
             'grupo_id'           => $materia->grupo_id,
@@ -104,7 +97,6 @@ class SesionClaseController extends Controller
                          ->with('success', 'Sesión de clase iniciada para la asignatura y grupo seleccionados. Ya puedes escanear códigos QR.');
     }
 
-    // Cerrar la sesión activa y asignar falta a los alumnos inscritos en esa combinación exacta (GrupoID + MateriaID)
     public function finalizarSesion(Request $request, SesionClase $sesion)
     {
         if ((int) $sesion->profesor_id !== (int) Auth::id()) {
@@ -146,7 +138,6 @@ class SesionClaseController extends Controller
 
         $grupoId = $sesion->grupo_id ?? optional($sesion->materia)->grupo_id;
 
-        // Buscar todos los alumnos con matrícula 'aceptado' en esta combinación exacta (MateriaID + GrupoID)
         $queryInscritos = Matricula::where('materia_id', $sesion->materia_id)
             ->where('estado', 'aceptado');
 
@@ -156,7 +147,6 @@ class SesionClaseController extends Controller
 
         $alumnosInscritos = $queryInscritos->pluck('user_id');
 
-        // A los que no tengan asistencia registrada en esta sesión, se les registra 'falta'
         foreach ($alumnosInscritos as $alumnoId) {
             $tieneRegistro = RegistroAsistencia::where('sesion_clase_id', $sesion->id)
                 ->where('user_id', $alumnoId)
@@ -174,7 +164,6 @@ class SesionClaseController extends Controller
         }
     }
 
-    // Permitir al profesor modificar manualmente el estado de asistencia de su propia sesión
     public function cambiarEstadoManual(Request $request, RegistroAsistencia $registro)
     {
         $registro->loadMissing(['sesion', 'alumno']);

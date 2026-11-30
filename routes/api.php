@@ -9,6 +9,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::middleware('auth:api')->group(function () {
-    Route::get('/qr/generar', [QrController::class, 'generarTokenQR']); // alumno solicita token dinamico
-    Route::post('/qr/validar', [QrController::class, 'validarEscaneo']); // profesor envia el token para validarlo
+    Route::get('/qr/generar', [QrController::class, 'generarTokenQR']);
+    Route::post('/qr/validar', [QrController::class, 'validarEscaneo']);
 });
